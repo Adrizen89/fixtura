@@ -31,7 +31,10 @@ jobs:
     # base : on fournit un PostgreSQL éphémère et on migre avant de lancer la suite.
     services:
       postgres:
-        image: postgres:16
+        # Aligné sur la 17 : le runner GitHub fournit pg_dump 17, qui émet le
+        # paramètre `transaction_timeout` (nouveau en PG 17) dans les dumps ;
+        # un serveur 16 le rejette au pg_restore (test backup_restore).
+        image: postgres:17
         env:
           POSTGRES_USER: fixtura
           POSTGRES_PASSWORD: fixtura
